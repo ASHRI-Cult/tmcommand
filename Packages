@@ -1,0 +1,15 @@
+Package: com.abdullah.tmcommand
+Version: 0.37
+Architecture: iphoneos-arm64e
+Maintainer: Abdullah
+Depends: mobilesubstrate, firmware (>= 15.0)
+Filename: pool/com.abdullah.tmcommand/com.abdullah.tmcommand_0.37_iphoneos-arm64e.deb
+Size: 3062174
+MD5sum: 99dc6998fc253a6b951960e71c4a0f4f
+SHA1: 136b24b29239e8b55b61703e1a59bc8282711dca
+SHA256: da4e384b7edb0191511f79f6c97cdf46ed0b88896f8ea794b8b43b888374aca3
+Section: Tweaks
+Description: Floating command bar for ios-mcp, plus a root daemon with a real HTTP API and shell
+Author: Abdullah
+Name: TMCommand
+
