@@ -6,12 +6,12 @@ Version: 1.0
 Architectures: iphoneos-arm64 iphoneos-arm64e
 Components: main
 Description: TMCommand - floating command bar for ios-mcp
-Date: Mon, 07 Dec 2026 22:45:30 UTC
+Date: Mon, 07 Dec 2026 22:19:36 UTC
 MD5Sum:
  66e20a40afa752545c31598a880b4d4e              550 Packages
- 8bc9c5e2bf0753e85a929b169c7cb700              396 Packages.gz
+ 4f763ca67edb462d1c27e1680c371153              396 Packages.gz
  7a77060e029934ea3432f7196a521426              424 Packages.bz2
 SHA256:
  51b7538828c3bdfc4b7953abc83964469e9336d3ae112e19ddf59a7bbc4d8832              550 Packages
- 1bb7c564ed5c4b5a26f650907ddafe3e95a7957e942d374c158eac7b534258ac              396 Packages.gz
+ b57d28c8127def6ffb22c2e279a014f9ce89260b56d6107d820c5abe8b815d08              396 Packages.gz
  fd184d7ba4c225caa298acdeb8c283805a72b52cd858f2f86bfda1466400eb48              424 Packages.bz2

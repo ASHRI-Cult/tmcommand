@@ -42,8 +42,11 @@ def main():
     pkgs_path = os.path.join(ROOT, "Packages")
     with open(pkgs_path, "w", encoding="utf-8") as f:
         f.write(packages)
-    with gzip.open(pkgs_path + ".gz", "wb") as f:
-        f.write(packages.encode("utf-8"))
+    # mtime=0 keeps the gz byte-identical between runs, so a rebuild that
+    # changed nothing does not produce an index commit.
+    with open(pkgs_path + ".gz", "wb") as raw:
+        with gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as f:
+            f.write(packages.encode("utf-8"))
     with bz2.open(pkgs_path + ".bz2", "wb") as f:
         f.write(packages.encode("utf-8"))
 
@@ -56,7 +59,11 @@ def main():
         "Architectures: %s" % ARCHS,
         "Components: main",
         "Description: TMCommand - floating command bar for ios-mcp",
-        "Date: %s" % datetime.datetime.now(datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S UTC"),
+        # Date follows the newest deb, not the clock, so regenerating an
+        # unchanged pool produces an identical Release.
+        "Date: %s" % datetime.datetime.fromtimestamp(
+            max(os.path.getmtime(os.path.join(ROOT, d)) for d in debs),
+            datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S UTC"),
         "MD5Sum:",
     ]
     files = []
